@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Lost &amp; Found — Claim Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F4EC;
+  --paper-2:#F1EBDC;
+  --ink:#1C1B19;
+  --ink-soft:#55504A;
+  --card:#FFFDF8;
+  --stock-border:#D9D2BE;
+  --rust:#B6452C;
+  --rust-dark:#7C2E1C;
+  --rust-tint:#F3E1DB;
+  --green:#2F6F4E;
+  --green-dark:#1F4D36;
+  --green-tint:#DEEBE2;
+  --blue:#3955A3;
+  --blue-dark:#263C77;
+  --blue-tint:#E1E5F2;
+  --amber:#B6862C;
+  --shadow: 0 1px 0 rgba(28,27,25,0.04);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(28,27,25,0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+  color:var(--ink);
+  font-family:'Archivo', sans-serif;
+  min-height:100vh;
+}
+a{color:var(--blue-dark);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px;}
+
+/* ===== HEADER ===== */
+header.site{
+  border-bottom:3px solid var(--ink);
+  padding:28px 0 18px;
+  margin-bottom:0;
+}
+.header-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.brand{display:flex; align-items:center; gap:16px;}
+.brand-mark{
+  width:54px;height:54px;
+  border:3px solid var(--ink);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Archivo Black', sans-serif;
+  font-size:22px;
+  flex-shrink:0;
+  background:var(--card);
+  transform:rotate(-6deg);
+}
+.brand h1{
+  font-family:'Archivo Black', sans-serif;
+  font-size:30px;
+  margin:0;
+  line-height:1.05;
+  letter-spacing:-0.01em;
+}
+.brand .sub{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:4px;
+}
+.desk-meta{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  text-align:right;
+  line-height:1.6;
+}
+.desk-meta b{color:var(--ink); font-weight:700;}
+
+nav.tabs{
+  display:flex;
+  gap:0;
+  margin-top:22px;
+  border-bottom:1px solid var(--stock-border);
+}
+nav.tabs button{
+  font-family:'Archivo', sans-serif;
+  font-weight:600;
+  font-size:14.5px;
+  background:none;
+  border:none;
+  padding:12px 4px;
+  margin-right:32px;
+  cursor:pointer;
+  color:var(--ink-soft);
+  border-bottom:3px solid transparent;
+  position:relative;
+  top:1px;
+}
+nav.tabs button.active{
+  color:var(--ink);
+  border-bottom-color:var(--rust);
+}
+nav.tabs button:hover{color:var(--ink);}
+nav.tabs .count{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:8px;
+  padding:1px 6px;
+  margin-left:6px;
+  vertical-align:2px;
+}
+
+/* ===== PAGES ===== */
+.page{display:none; padding-top:30px;}
+.page.active{display:block;}
+
+.page-head{margin-bottom:26px;}
+.page-head h2{
+  font-family:'Archivo Black', sans-serif;
+  font-size:24px;
+  margin:0 0 6px;
+}
+.page-head p{
+  font-family:'Source Serif 4', serif;
+  font-size:16px;
+  color:var(--ink-soft);
+  margin:0;
+  max-width:620px;
+}
+
+/* ===== BOARD / FILTER BAR ===== */
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:22px;
+  padding:14px 16px;
+  background:var(--card);
+  border:1px solid var(--stock-border);
+  border-radius:4px;
+}
+.toolbar input[type=text]{
+  flex:1 1 220px;
+  min-width:180px;
+}
+.toolbar select{flex:0 0 auto;}
+input[type=text], input[type=email], input[type=date], select, textarea{
+  font-family:'Archivo', sans-serif;
+  font-size:14px;
+  padding:9px 11px;
+  border:1px solid var(--stock-border);
+  border-radius:3px;
+  background:var(--paper);
+  color:var(--ink);
+}
+input:focus, select:focus, textarea:focus, button:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:1px;
+}
+.seg{
+  display:flex;
+  border:1px solid var(--stock-border);
+  border-radius:3px;
+  overflow:hidden;
+  background:var(--paper);
+}
+.seg button{
+  font-family:'Archivo', sans-serif;
+  font-weight:600;
+  font-size:13px;
+  padding:9px 14px;
+  border:none;
+  background:none;
+  cursor:pointer;
+  color:var(--ink-soft);
+  border-right:1px solid var(--stock-border);
+}
+.seg button:last-child{border-right:none;}
+.seg button.active{background:var(--ink); color:var(--paper);}
+
+/* ===== TICKET CARDS (signature element) ===== */
+.board{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(270px, 1fr));
+  gap:22px;
+}
+.ticket{
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:2px;
+  position:relative;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  transition:transform .15s ease;
+}
+.ticket:hover{transform:translateY(-2px);}
+.ticket-top{
+  padding:16px 16px 12px;
+  position:relative;
+  overflow:hidden;
+}
+.stamp{
+  position:absolute;
+  top:10px;
+  right:-8px;
+  font-family:'Archivo Black', sans-serif;
+  font-size:13px;
+  letter-spacing:0.06em;
+  padding:4px 14px;
+  border:2px solid currentColor;
+  border-radius:3px;
+  transform:rotate(8deg);
+  text-transform:uppercase;
+  opacity:0.92;
+}
+.stamp.lost{color:var(--rust); }
+.stamp.found{color:var(--green);}
+.stamp.claimed{color:var(--ink-soft);}
+.ticket-id{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  letter-spacing:0.03em;
+}
+.ticket-title{
+  font-family:'Archivo', sans-serif;
+  font-weight:700;
+  font-size:17px;
+  margin:6px 0 4px;
+  padding-right:70px;
+}
+.ticket-desc{
+  font-family:'Source Serif 4', serif;
+  font-size:14px;
+  color:var(--ink-soft);
+  margin:0 0 10px;
+  line-height:1.45;
+}
+.ticket-meta{
+  font-size:12.5px;
+  color:var(--ink-soft);
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:3px 8px;
+  font-family:'Archivo', sans-serif;
+}
+.ticket-meta b{color:var(--ink); font-weight:600;}
+.perf{
+  border-top:none;
+  position:relative;
+  height:0;
+}
+.perf::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  border-top:2px dashed var(--stock-border);
+}
+.ticket-stub{
+  padding:11px 16px 13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--paper-2);
+}
+.ticket-stub .cat{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  color:var(--ink-soft);
+}
+.ticket-actions{display:flex; gap:6px;}
+.btn{
+  font-family:'Archivo', sans-serif;
+  font-weight:600;
+  font-size:13px;
+  padding:8px 14px;
+  border-radius:3px;
+  border:1.5px solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  cursor:pointer;
+}
+.btn:hover{background:var(--rust-dark); border-color:var(--rust-dark);}
+.btn.ghost{
+  background:none;
+  color:var(--ink);
+}
+.btn.ghost:hover{background:var(--ink); color:var(--paper);}
+.btn.small{padding:6px 11px; font-size:12px;}
+.btn.full{width:100%;}
+.btn:disabled{opacity:0.45; cursor:not-allowed;}
+.btn.rust{background:var(--rust); border-color:var(--rust);}
+.btn.rust:hover{background:var(--rust-dark); border-color:var(--rust-dark);}
+.btn.green{background:var(--green); border-color:var(--green);}
+.btn.green:hover{background:var(--green-dark); border-color:var(--green-dark);}
+
+.empty{
+  font-family:'Source Serif 4', serif;
+  font-size:16px;
+  color:var(--ink-soft);
+  text-align:center;
+  padding:70px 20px;
+  border:1.5px dashed var(--stock-border);
+  border-radius:4px;
+  background:var(--card);
+}
+.empty b{display:block; font-family:'Archivo', sans-serif; font-weight:700; color:var(--ink); font-size:17px; margin-bottom:6px;}
+
+/* ===== FORM (Report page) ===== */
+.form-card{
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:4px;
+  padding:30px;
+  max-width:680px;
+}
+.field{margin-bottom:18px;}
+.field label{
+  display:block;
+  font-weight:600;
+  font-size:13.5px;
+  margin-bottom:6px;
+}
+.field .hint{
+  font-size:12px;
+  color:var(--ink-soft);
+  margin-top:4px;
+}
+.field input, .field select, .field textarea{width:100%;}
+.field textarea{resize:vertical; min-height:80px; font-family:'Source Serif 4', serif;}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.report-type-toggle{
+  display:flex;
+  gap:12px;
+  margin-bottom:24px;
+}
+.rt-option{
+  flex:1;
+  border:2px solid var(--stock-border);
+  border-radius:4px;
+  padding:16px;
+  cursor:pointer;
+  text-align:center;
+  background:var(--paper);
+}
+.rt-option.selected.lost{border-color:var(--rust); background:var(--rust-tint);}
+.rt-option.selected.found{border-color:var(--green); background:var(--green-tint);}
+.rt-option .rt-title{font-weight:700; font-size:15px; margin-bottom:3px;}
+.rt-option .rt-sub{font-size:12.5px; color:var(--ink-soft); font-family:'Source Serif 4', serif;}
+
+.confirm-banner{
+  display:none;
+  border:1.5px solid var(--green);
+  background:var(--green-tint);
+  color:var(--green-dark);
+  border-radius:4px;
+  padding:16px 18px;
+  margin-bottom:22px;
+  font-family:'Source Serif 4', serif;
+  font-size:15px;
+}
+.confirm-banner b{font-family:'JetBrains Mono', monospace; font-weight:700;}
+
+/* ===== TRACK PAGE ===== */
+.track-search{
+  display:flex;
+  gap:10px;
+  max-width:480px;
+  margin-bottom:30px;
+}
+.track-search input{flex:1;}
+.timeline{
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:4px;
+  padding:26px 30px;
+  max-width:680px;
+}
+.tl-row{
+  display:flex;
+  gap:16px;
+  padding-bottom:20px;
+  position:relative;
+}
+.tl-row:not(:last-child)::before{
+  content:"";
+  position:absolute;
+  left:9px; top:22px; bottom:0;
+  width:2px;
+  background:var(--stock-border);
+}
+.tl-dot{
+  width:20px;height:20px;
+  border-radius:50%;
+  border:2px solid var(--ink);
+  background:var(--paper);
+  flex-shrink:0;
+  margin-top:1px;
+}
+.tl-dot.filled{background:var(--ink);}
+.tl-body b{font-size:14px;}
+.tl-body .tl-time{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(28,27,25,0.5);
+  z-index:50;
+  align-items:center; justify-content:center;
+  padding:20px;
+}
+.modal-overlay.show{display:flex;}
+.modal{
+  background:var(--paper);
+  border:2px solid var(--ink);
+  border-radius:4px;
+  max-width:480px;
+  width:100%;
+  padding:26px;
+  max-height:85vh;
+  overflow-y:auto;
+}
+.modal h3{font-family:'Archivo Black', sans-serif; font-size:19px; margin:0 0 14px;}
+.modal-close{
+  float:right;
+  background:none; border:none;
+  font-size:20px; cursor:pointer;
+  color:var(--ink-soft);
+  line-height:1;
+}
+
+footer.site{
+  border-top:1px solid var(--stock-border);
+  margin-top:60px;
+  padding:22px 0;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:var(--ink-soft);
+  text-align:center;
+}
+
+@media (max-width:680px){
+  .row2{grid-template-columns:1fr;}
+  .header-row{flex-direction:column; align-items:flex-start;}
+  .desk-meta{text-align:left;}
+  nav.tabs{overflow-x:auto;}
+  nav.tabs button{margin-right:20px; white-space:nowrap;}
+  .form-card{padding:20px;}
+}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <div class="header-row">
+      <div class="brand">
+        <div class="brand-mark">L&amp;F</div>
+        <div>
+          <h1>Campus Claim Desk</h1>
+          <div class="sub">Lost &amp; Found Management Portal</div>
+        </div>
+      </div>
+      <div class="desk-meta">
+        Signed in as <b id="who">Guest user</b><br>
+        Desk hours: <b>9:00–18:00, Mon–Sat</b>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button data-page="board" class="active">Browse board <span class="count" id="count-board">0</span></button>
+      <button data-page="report">Report an item</button>
+      <button data-page="track">Track my reports <span class="count" id="count-mine">0</span></button>
+      <button data-page="howto">How it works</button>
+    </nav>
+  </header>
+
+  <!-- ================= BOARD PAGE ================= -->
+  <div class="page active" id="page-board">
+    <div class="page-head">
+      <h2>The board</h2>
+      <p>Every active lost and found report on campus, newest first. Search by keyword, narrow by category or location, and open a ticket to claim it or get in touch.</p>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="Search by item, brand, or keyword…">
+      <select id="filter-category">
+        <option value="">All categories</option>
+      </select>
+      <select id="filter-location">
+        <option value="">All locations</option>
+      </select>
+      <div class="seg" id="filter-type">
+        <button data-val="" class="active">All</button>
+        <button data-val="lost">Lost</button>
+        <button data-val="found">Found</button>
+      </div>
+    </div>
+
+    <div class="board" id="board-grid"></div>
+  </div>
+
+  <!-- ================= REPORT PAGE ================= -->
+  <div class="page" id="page-report">
+    <div class="page-head">
+      <h2>File a report</h2>
+      <p>Lost something on campus, or found something that isn't yours? Fill out a ticket below — it goes straight onto the board so the campus community can search it.</p>
+    </div>
+
+    <div class="confirm-banner" id="report-confirm">
+      Report filed. Your ticket ID is <b id="confirm-id"></b> — save it to track this report later.
+    </div>
+
+    <div class="form-card">
+      <div class="report-type-toggle">
+        <div class="rt-option selected lost" id="rt-lost" onclick="setReportType('lost')">
+          <div class="rt-title">I lost something</div>
+          <div class="rt-sub">Report an item you're missing</div>
+        </div>
+        <div class="rt-option found" id="rt-found" onclick="setReportType('found')">
+          <div class="rt-title">I found something</div>
+          <div class="rt-sub">Hand in details of an item you found</div>
+        </div>
+      </div>
+
+      <form id="report-form">
+        <div class="field">
+          <label for="f-item">Item name</label>
+          <input type="text" id="f-item" placeholder="e.g. Black Nike backpack" required>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="f-category">Category</label>
+            <select id="f-category" required>
+              <option value="">Choose one</option>
+              <option>Electronics</option>
+              <option>Bags &amp; backpacks</option>
+              <option>ID cards &amp; documents</option>
+              <option>Keys</option>
+              <option>Clothing &amp; accessories</option>
+              <option>Books &amp; stationery</option>
+              <option>Water bottles &amp; flasks</option>
+              <option>Jewelry &amp; watches</option>
+              <option>Sports equipment</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-location" id="loc-label">Last seen location</label>
+            <select id="f-location" required>
+              <option value="">Choose one</option>
+              <option>Main Library</option>
+              <option>Student Center</option>
+              <option>Cafeteria / Mess Hall</option>
+              <option>Engineering Block</option>
+              <option>Science Block</option>
+              <option>Sports Complex</option>
+              <option>Hostel Block A</option>
+              <option>Hostel Block B</option>
+              <option>Admin Building</option>
+              <option>Parking Lot</option>
+              <option>Auditorium</option>
+              <option>Bus Stop / Shuttle</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-date" id="date-label">Date lost</label>
+          <input type="date" id="f-date" required>
+        </div>
+
+        <div class="field">
+          <label for="f-desc">Description</label>
+          <textarea id="f-desc" placeholder="Color, brand, distinguishing marks, contents, anything that helps identify it…" required></textarea>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input type="text" id="f-name" placeholder="Full name" required>
+          </div>
+          <div class="field">
+            <label for="f-contact">Contact email</label>
+            <input type="email" id="f-contact" placeholder="you@campus.edu" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-role">You are a</label>
+          <select id="f-role" required>
+            <option value="">Choose one</option>
+            <option>Student</option>
+            <option>Staff</option>
+            <option>Faculty</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn rust full" id="submit-btn" style="margin-top:8px;">File lost report</button>
+        <div class="hint" style="margin-top:10px;">By submitting, this report becomes visible to other students and staff on the board. No sensitive personal details are shared beyond your name and contact email.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TRACK PAGE ================= -->
+  <div class="page" id="page-track">
+    <div class="page-head">
+      <h2>Track a report</h2>
+      <p>Look up any ticket by its ID, or browse everything filed under your email address.</p>
+    </div>
+
+    <div class="track-search">
+      <input type="text" id="track-input" placeholder="Ticket ID (e.g. LF-2026-0001) or your email">
+      <button class="btn ghost" onclick="runTrackSearch()">Look up</button>
+    </div>
+
+    <div id="track-results"></div>
+  </div>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <div class="page" id="page-howto">
+    <div class="page-head">
+      <h2>How the claim desk works</h2>
+      <p>A quick walkthrough of the reporting and recovery process.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-dot filled"></div>
+        <div class="tl-body">
+          <b>1. File a report</b>
+          <div class="tl-time">Anyone — student, staff, or faculty</div>
+          <p style="font-family:'Source Serif 4',serif; margin:6px 0 0; color:var(--ink-soft);">Report a lost item or hand in details of something you found. Each report gets a unique ticket ID, like <span style="font-family:'JetBrains Mono',monospace;">LF-2026-0001</span>.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-dot filled"></div>
+        <div class="tl-body">
+          <b>2. It appears on the board</b>
+          <div class="tl-time">Searchable campus-wide</div>
+          <p style="font-family:'Source Serif 4',serif; margin:6px 0 0; color:var(--ink-soft);">The whole campus can search active tickets by keyword, category, or location, and see lost reports next to found reports side by side.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-dot filled"></div>
+        <div class="tl-body">
+          <b>3. A match gets in touch</b>
+          <div class="tl-time">Direct contact, no middleman</div>
+          <p style="font-family:'Source Serif 4',serif; margin:6px 0 0; color:var(--ink-soft);">If someone spots their item, or recognizes one they found, they reach out using the contact email on the ticket and arrange a handover.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <b>4. Mark it claimed</b>
+          <div class="tl-time">Closes the loop</div>
+          <p style="font-family:'Source Serif 4',serif; margin:6px 0 0; color:var(--ink-soft);">Once the item changes hands, the reporter marks the ticket as claimed from the Track page, and it's stamped and archived.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site">CAMPUS CLAIM DESK · STORED LOCALLY TO THIS PORTAL · NOT MONITORED 24/7</footer>
+
+<!-- Detail modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+let ITEMS = [];
+let currentReportType = 'lost';
+const STORAGE_KEY = 'reports';
+const SHARED = true;
+
+function uid(){ return 'LF-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*9000)+1000); }
+
+async function loadItems(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, SHARED);
+    ITEMS = res && res.value ? JSON.parse(res.value) : [];
+  }catch(e){
+    ITEMS = [];
+  }
+  renderAll();
+}
+
+async function saveItems(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(ITEMS), SHARED);
+  }catch(e){
+    console.error('storage error', e);
+  }
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function fmtDate(iso){
+  if(!iso) return '—';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+}
+
+function fmtDateTime(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) + ' · ' + d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+}
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav.tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+btn.dataset.page).classList.add('active');
+    if(btn.dataset.page === 'track') renderTrackDefault();
+  });
+});
+
+/* ---------- Report type toggle ---------- */
+function setReportType(type){
+  currentReportType = type;
+  document.getElementById('rt-lost').classList.toggle('selected', type==='lost');
+  document.getElementById('rt-found').classList.toggle('selected', type==='found');
+  document.getElementById('submit-btn').textContent = type==='lost' ? 'File lost report' : 'File found report';
+  document.getElementById('submit-btn').className = 'btn full ' + (type==='lost' ? 'rust' : 'green');
+  document.getElementById('loc-label').textContent = type==='lost' ? 'Last seen location' : 'Location found';
+  document.getElementById('date-label').textContent = type==='lost' ? 'Date lost' : 'Date found';
+}
+
+/* ---------- Form submit ---------- */
+document.getElementById('report-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const item = {
+    id: uid(),
+    type: currentReportType,
+    name: document.getElementById('f-item').value.trim(),
+    category: document.getElementById('f-category').value,
+    location: document.getElementById('f-location').value,
+    date: document.getElementById('f-date').value,
+    desc: document.getElementById('f-desc').value.trim(),
+    reporterName: document.getElementById('f-name').value.trim(),
+    reporterEmail: document.getElementById('f-contact').value.trim(),
+    role: document.getElementById('f-role').value,
+    status: currentReportType === 'lost' ? 'lost' : 'found',
+    createdAt: new Date().toISOString(),
+    history: [{ label: 'Report filed', at: new Date().toISOString() }]
+  };
+  ITEMS.unshift(item);
+  await saveItems();
+  document.getElementById('confirm-id').textContent = item.id;
+  document.getElementById('report-confirm').style.display = 'block';
+  document.getElementById('report-form').reset();
+  setReportType('lost');
+  document.getElementById('who').textContent = item.reporterName;
+  renderAll();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ---------- Filters ---------- */
+function populateFilterOptions(){
+  const cats = [...new Set(ITEMS.map(i=>i.category).filter(Boolean))].sort();
+  const locs = [...new Set(ITEMS.map(i=>i.location).filter(Boolean))].sort();
+  const catSel = document.getElementById('filter-category');
+  const locSel = document.getElementById('filter-location');
+  const curCat = catSel.value, curLoc = locSel.value;
+  catSel.innerHTML = '<option value="">All categories</option>' + cats.map(c=>`<option ${c===curCat?'selected':''}>${escapeHtml(c)}</option>`).join('');
+  locSel.innerHTML = '<option value="">All locations</option>' + locs.map(l=>`<option ${l===curLoc?'selected':''}>${escapeHtml(l)}</option>`).join('');
+}
+
+let typeFilter = '';
+document.querySelectorAll('#filter-type button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#filter-type button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    typeFilter = b.dataset.val;
+    renderBoard();
+  });
+});
+document.getElementById('search-input').addEventListener('input', renderBoard);
+document.getElementById('filter-category').addEventListener('change', renderBoard);
+document.getElementById('filter-location').addEventListener('change', renderBoard);
+
+/* ---------- Render board ---------- */
+function ticketCard(item){
+  const stampLabel = item.status === 'claimed' ? 'Claimed' : (item.type === 'lost' ? 'Lost' : 'Found');
+  const stampClass = item.status === 'claimed' ? 'claimed' : item.type;
+  const verb = item.type === 'lost' ? 'Last seen' : 'Found at';
+  return `
+  <div class="ticket">
+    <div class="ticket-top">
+      <div class="stamp ${stampClass}">${stampLabel}</div>
+      <div class="ticket-id">${item.id}</div>
+      <div class="ticket-title">${escapeHtml(item.name)}</div>
+      <p class="ticket-desc">${escapeHtml(item.desc.length > 110 ? item.desc.slice(0,108)+'…' : item.desc)}</p>
+      <div class="ticket-meta">
+        <span>${verb}</span><b>${escapeHtml(item.location)}</b>
+        <span>Date</span><b>${fmtDate(item.date)}</b>
+      </div>
+    </div>
+    <div class="perf"></div>
+    <div class="ticket-stub">
+      <span class="cat">${escapeHtml(item.category)}</span>
+      <div class="ticket-actions">
+        <button class="btn small ghost" onclick="openDetail('${item.id}')">Open ticket</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBoard(){
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const cat = document.getElementById('filter-category').value;
+  const loc = document.getElementById('filter-location').value;
+  let filtered = ITEMS.filter(i => i.status !== 'claimed');
+  if(typeFilter) filtered = filtered.filter(i=>i.type===typeFilter);
+  if(cat) filtered = filtered.filter(i=>i.category===cat);
+  if(loc) filtered = filtered.filter(i=>i.location===loc);
+  if(q){
+    filtered = filtered.filter(i =>
+      i.name.toLowerCase().includes(q) ||
+      i.desc.toLowerCase().includes(q) ||
+      (i.category||'').toLowerCase().includes(q) ||
+      (i.location||'').toLowerCase().includes(q)
+    );
+  }
+  const grid = document.getElementById('board-grid');
+  if(filtered.length === 0){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><b>No tickets match yet</b>Try a broader search, or be the first to file one.</div>`;
+  }else{
+    grid.innerHTML = filtered.map(ticketCard).join('');
+  }
+  document.getElementById('count-board').textContent = ITEMS.filter(i=>i.status!=='claimed').length;
+}
+
+/* ---------- Detail modal ---------- */
+function openDetail(id){
+  const item = ITEMS.find(i=>i.id===id);
+  if(!item) return;
+  const stampLabel = item.status === 'claimed' ? 'Claimed' : (item.type === 'lost' ? 'Lost' : 'Found');
+  const stampClass = item.status === 'claimed' ? 'claimed' : item.type;
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="stamp ${stampClass}" style="position:static; display:inline-block; transform:rotate(-3deg); margin-bottom:10px;">${stampLabel}</div>
+    <h3>${escapeHtml(item.name)}</h3>
+    <div class="ticket-id" style="margin-bottom:14px;">${item.id} &middot; filed ${fmtDateTime(item.createdAt)}</div>
+    <p style="font-family:'Source Serif 4',serif; font-size:15px; line-height:1.55; color:var(--ink-soft);">${escapeHtml(item.desc)}</p>
+    <table style="width:100%; font-size:13.5px; margin:16px 0; border-top:1px solid var(--stock-border); padding-top:12px;">
+      <tr><td style="padding:4px 0; color:var(--ink-soft);">Category</td><td style="text-align:right; font-weight:600;">${escapeHtml(item.category)}</td></tr>
+      <tr><td style="padding:4px 0; color:var(--ink-soft);">${item.type==='lost'?'Last seen':'Found at'}</td><td style="text-align:right; font-weight:600;">${escapeHtml(item.location)}</td></tr>
+      <tr><td style="padding:4px 0; color:var(--ink-soft);">Date</td><td style="text-align:right; font-weight:600;">${fmtDate(item.date)}</td></tr>
+      <tr><td style="padding:4px 0; color:var(--ink-soft);">Reported by</td><td style="text-align:right; font-weight:600;">${escapeHtml(item.reporterName)} (${escapeHtml(item.role)})</td></tr>
+    </table>
+    ${item.status !== 'claimed' ? `
+      <a href="mailto:${escapeHtml(item.reporterEmail)}?subject=${encodeURIComponent('Re: '+item.id+' — '+item.name)}" class="btn full ${item.type==='lost'?'rust':'green'}" style="display:block; text-align:center; text-decoration:none; box-sizing:border-box;">
+        ${item.type==='lost' ? 'I think I found this — email reporter' : 'This is mine — email finder'}
+      </a>
+    ` : `<div class="hint">This ticket has been marked claimed and is archived.</div>`}
+  `;
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('show'); }
+document.getElementById('modal-overlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'modal-overlay') closeModal();
+});
+
+/* ---------- Track page ---------- */
+function renderTrackDefault(){
+  document.getElementById('count-mine').textContent = 0;
+  document.getElementById('track-results').innerHTML = `<div class="empty"><b>Look up a ticket</b>Enter a ticket ID or the email used to file the report.</div>`;
+}
+
+function statusLine(item){
+  const steps = [{label:'Filed', done:true}];
+  steps.push({label: item.type==='lost' ? 'Visible on board as lost' : 'Visible on board as found', done:true});
+  steps.push({label:'Claimed / resolved', done: item.status === 'claimed'});
+  return steps;
+}
+
+function runTrackSearch(){
+  const q = document.getElementById('track-input').value.trim();
+  const resultsEl = document.getElementById('track-results');
+  if(!q){ renderTrackDefault(); return; }
+
+  let matches = [];
+  if(q.toUpperCase().startsWith('LF-')){
+    matches = ITEMS.filter(i => i.id.toUpperCase() === q.toUpperCase());
+  }else{
+    matches = ITEMS.filter(i => i.reporterEmail.toLowerCase() === q.toLowerCase());
+  }
+
+  if(matches.length === 0){
+    resultsEl.innerHTML = `<div class="empty"><b>Nothing found</b>Double-check the ticket ID or email and try again.</div>`;
+    return;
+  }
+
+  resultsEl.innerHTML = matches.map(item => {
+    const steps = statusLine(item);
+    return `
+    <div class="timeline" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;">
+        <div>
+          <div class="ticket-id">${item.id}</div>
+          <b style="font-size:17px;">${escapeHtml(item.name)}</b>
+        </div>
+        ${item.status !== 'claimed' ? `<button class="btn small green" onclick="markClaimed('${item.id}')">Mark claimed</button>` : `<span class="stamp claimed" style="position:static; transform:none;">Claimed</span>`}
+      </div>
+      ${steps.map((s,idx)=>`
+        <div class="tl-row">
+          <div class="tl-dot ${s.done ? 'filled' : ''}"></div>
+          <div class="tl-body">
+            <b>${s.label}</b>
+            ${idx===0 ? `<div class="tl-time">${fmtDateTime(item.createdAt)}</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+  }).join('');
+
+  document.getElementById('count-mine').textContent = matches.length;
+}
+
+async function markClaimed(id){
+  const item = ITEMS.find(i=>i.id===id);
+  if(!item) return;
+  item.status = 'claimed';
+  item.history.push({label:'Marked claimed', at: new Date().toISOString()});
+  await saveItems();
+  renderAll();
+  runTrackSearch();
+}
+
+document.getElementById('track-input').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') runTrackSearch();
+});
+
+/* ---------- Master render ---------- */
+function renderAll(){
+  populateFilterOptions();
+  renderBoard();
+}
+
+loadItems();
+</script>
+</body>
+</html>
